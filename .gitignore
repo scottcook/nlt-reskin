@@ -1,0 +1,69 @@
+# WordPress Core Files
+wp-admin/
+wp-includes/
+wp-*.php
+xmlrpc.php
+license.txt
+readme.html
+
+# WordPress Config (contains sensitive data)
+wp-config.php
+wp-config.php.bak
+wp-config-sample.php
+
+# Uploads and Media
+wp-content/uploads/
+wp-content/upgrade/
+
+# Cache and Logs
+wp-content/cache/
+wp-content/debug.log
+*.log
+
+# Plugins (exclude from repo unless custom)
+wp-content/plugins/
+!wp-content/plugins/.gitkeep
+
+# MU Plugins (keep our custom tracer but exclude others)
+wp-content/mu-plugins/
+!wp-content/mu-plugins/trace.php
+
+# Themes (keep only our custom child theme)
+wp-content/themes/*
+!wp-content/themes/nlt-reskin-child/
+
+# WordPress Index Protection
+wp-content/index.php
+
+# System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local Environment
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.tmp
+*.temp

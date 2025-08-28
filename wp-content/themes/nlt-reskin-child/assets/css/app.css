@@ -1,0 +1,461 @@
+/**
+ * North Lake Tahoe Child Theme - App Styles
+ * 
+ * Uses WordPress preset variables from theme.json plus Tahoe custom tokens
+ * for a complete design system integration.
+ */
+
+/* ========================================
+   RESET & BASE STYLES
+======================================== */
+
+/* Base text/background from theme.json */
+body {
+  font-family: var(--wp--preset--font-family--body);
+  font-size: var(--wp--preset--font-size--medium);
+  line-height: var(--tahoe-line-height-loose);
+  color: var(--wp--preset--color--text-primary);
+  background: var(--wp--preset--color--base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove default margins for better control */
+h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote {
+  margin: 0;
+}
+
+/* ========================================
+   LAYOUT & CONTAINERS
+======================================== */
+
+/* Containers (match theme.json wide/content sizes) */
+.wrap {
+  width: min(var(--wp--style--layout--wide-size), 92%);
+  margin-inline: auto;
+  padding-inline: var(--tahoe-space-4);
+}
+
+.container {
+  width: min(var(--tahoe-width-container), 95%);
+  margin-inline: auto;
+  padding-inline: var(--tahoe-space-4);
+}
+
+/* Grid system using tokens */
+.grid {
+  display: grid;
+  gap: var(--wp--preset--spacing--50);
+}
+
+.grid.tiles {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--tahoe-space-6);
+}
+
+.grid.guides {
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--tahoe-space-8);
+}
+
+.grid.lodging-cards {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--tahoe-space-6);
+}
+
+/* Split layout for content sections */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--tahoe-space-12);
+  align-items: center;
+}
+
+/* ========================================
+   TYPOGRAPHY SYSTEM
+======================================== */
+
+/* Display heading (hero titles) */
+.display {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--6-x-large);
+  line-height: var(--tahoe-line-height-tight);
+  letter-spacing: var(--tahoe-letter-spacing-tight);
+  font-weight: var(--tahoe-font-weight-medium);
+  color: var(--tahoe-color-neutral-0);
+}
+
+.eyebrow {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: var(--tahoe-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tahoe-letter-spacing-wider);
+  color: var(--tahoe-color-neutral-0);
+  margin-bottom: var(--tahoe-space-3);
+}
+
+/* Heading classes */
+.h2 {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--3-x-large);
+  line-height: var(--tahoe-line-height-tight);
+  font-weight: var(--tahoe-font-weight-medium);
+  color: var(--wp--preset--color--text-primary);
+}
+
+.h3 {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--2-x-large);
+  line-height: var(--tahoe-line-height-snug);
+  font-weight: var(--tahoe-font-weight-medium);
+  color: var(--wp--preset--color--text-primary);
+}
+
+.h4 {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--x-large);
+  line-height: var(--tahoe-line-height-normal);
+  font-weight: var(--tahoe-font-weight-medium);
+  color: var(--wp--preset--color--text-primary);
+}
+
+/* Label for form fields */
+.label {
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: var(--tahoe-font-weight-semibold);
+  color: var(--wp--preset--color--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--tahoe-letter-spacing-wide);
+}
+
+/* ========================================
+   BUTTON SYSTEM
+======================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tahoe-space-2);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--medium);
+  font-weight: var(--tahoe-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tahoe-letter-spacing-wide);
+  text-decoration: none;
+  padding: var(--tahoe-space-button-padding-y) var(--tahoe-space-button-padding-x);
+  border-radius: var(--wp--custom--tahoe--button--border-radius);
+  border: none;
+  cursor: pointer;
+  transition: all var(--tahoe-transition-base);
+  min-height: var(--tahoe-button-height-base);
+}
+
+.btn--primary {
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--base);
+}
+
+.btn--primary:hover {
+  background: var(--wp--preset--color--primary-light);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--tahoe-color-neutral-0);
+  border: 1px solid var(--tahoe-color-surface-glass);
+  backdrop-filter: blur(4px);
+}
+
+.btn--ghost:hover {
+  background: var(--tahoe-color-surface-glass);
+  border-color: var(--tahoe-color-neutral-0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--tahoe-color-primary-500);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   CARD & TILE COMPONENTS
+======================================== */
+
+.tile, .card {
+  border-radius: var(--tahoe-card-radius);
+  box-shadow: var(--tahoe-card-shadow);
+  overflow: hidden;
+  transition: all var(--tahoe-transition-base);
+  background: var(--wp--preset--color--base);
+}
+
+.tile:hover, .card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--tahoe-shadow-lg);
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--tahoe-space-6);
+  background: linear-gradient(transparent, var(--tahoe-color-surface-overlay-dark));
+}
+
+.tile__title {
+  color: var(--tahoe-color-neutral-0);
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--x-large);
+  font-weight: var(--tahoe-font-weight-medium);
+  margin-bottom: var(--tahoe-space-2);
+}
+
+.tile__cta {
+  color: var(--tahoe-color-neutral-200);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: var(--tahoe-font-weight-medium);
+}
+
+.card__body {
+  padding: var(--tahoe-card-padding);
+}
+
+/* ========================================
+   HOMEPAGE SECTIONS
+======================================== */
+
+/* Hero Section */
+.hp-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hp-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hp-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hp-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wp--preset--gradient--primary-to-transparent);
+  z-index: 1;
+}
+
+.hp-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--wp--preset--spacing--200) var(--wp--preset--spacing--160);
+  text-align: center;
+}
+
+.cta-row {
+  display: flex;
+  gap: var(--tahoe-space-4);
+  justify-content: center;
+  margin-top: var(--tahoe-space-8);
+}
+
+/* Utility Navigation */
+.hp-utility {
+  position: sticky;
+  top: 0;
+  z-index: var(--tahoe-z-sticky);
+  backdrop-filter: saturate(140%) blur(6px);
+  background: var(--tahoe-color-surface-glass);
+  border-bottom: 1px solid var(--wp--preset--color--border-light);
+  padding-block: var(--tahoe-space-3);
+}
+
+.hp-utility__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--tahoe-space-2);
+}
+
+.util {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--tahoe-space-1);
+  text-decoration: none;
+  color: var(--wp--preset--color--text-primary);
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: var(--tahoe-font-weight-medium);
+  padding: var(--tahoe-space-2);
+  border-radius: var(--tahoe-radius-md);
+  transition: all var(--tahoe-transition-fast);
+  min-height: 44px; /* Accessibility: touch target */
+}
+
+.util:hover {
+  background: var(--wp--preset--color--neutral-light);
+  color: var(--wp--preset--color--primary);
+}
+
+/* Section spacing */
+.hp-tiles, .hp-guides, .hp-lodging, .hp-stewardship, .hp-campaign, .hp-newsletter {
+  padding-block: var(--wp--preset--spacing--section);
+}
+
+/* Stewardship section with background tint */
+.hp-stewardship {
+  background: var(--wp--preset--color--surface-tinted);
+}
+
+/* Campaign band */
+.band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--tahoe-space-8);
+  background: var(--wp--preset--color--primary);
+  border-radius: var(--tahoe-radius-lg);
+  color: var(--tahoe-color-neutral-0);
+}
+
+.band__line {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--2-x-large);
+  font-weight: var(--tahoe-font-weight-medium);
+  margin: 0;
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+.lodging-search {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--tahoe-space-4);
+  align-items: end;
+  margin-bottom: var(--tahoe-space-12);
+  padding: var(--tahoe-space-8);
+  background: var(--wp--preset--color--base);
+  border-radius: var(--tahoe-radius-xl);
+  box-shadow: var(--tahoe-shadow-lg);
+}
+
+.lodging-search label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tahoe-space-2);
+}
+
+.lodging-search input, .lodging-search button {
+  height: var(--tahoe-input-height);
+  border-radius: var(--tahoe-input-radius);
+  border: var(--tahoe-input-border-width) solid var(--wp--preset--color--border-light);
+  padding-inline: var(--tahoe-space-4);
+  font-family: inherit;
+  font-size: var(--wp--preset--font-size--medium);
+}
+
+.lodging-search input:focus {
+  outline: none;
+  border-color: var(--wp--preset--color--primary);
+  box-shadow: 0 0 0 3px var(--tahoe-color-primary-100);
+}
+
+.newsletter {
+  text-align: center;
+  max-width: var(--tahoe-width-content);
+  margin-inline: auto;
+}
+
+/* ========================================
+   UTILITY CLASSES
+======================================== */
+
+.link-arrow {
+  color: var(--wp--preset--color--primary);
+  text-decoration: none;
+  font-weight: var(--tahoe-font-weight-semibold);
+  transition: color var(--tahoe-transition-fast);
+}
+
+.link-arrow:hover {
+  color: var(--wp--preset--color--primary-light);
+}
+
+.link-arrow::after {
+  content: " →";
+  transition: transform var(--tahoe-transition-fast);
+}
+
+.link-arrow:hover::after {
+  transform: translateX(2px);
+}
+
+/* Focus visible (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--tahoe-color-primary-500);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+  .grid.guides {
+    grid-template-columns: 1fr;
+  }
+  
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--tahoe-space-6);
+  }
+  
+  .cta-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .hp-utility__row {
+    gap: var(--tahoe-space-1);
+  }
+  
+  .util span {
+    display: none; /* Show icons only on mobile */
+  }
+  
+  .band {
+    flex-direction: column;
+    gap: var(--tahoe-space-4);
+    text-align: center;
+  }
+  
+  .lodging-search {
+    grid-template-columns: 1fr;
+  }
+}
